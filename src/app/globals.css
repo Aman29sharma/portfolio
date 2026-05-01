@@ -1,0 +1,147 @@
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================== BASE ===================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #00e5ff #080b0f;
+}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #080b0f; }
+::-webkit-scrollbar-thumb { background: #00e5ff; border-radius: 10px; }
+
+body {
+  font-family: "Satoshi", system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection { background: rgba(0,229,255,0.2); color: #00e5ff; }
+
+/* ===================== DARK THEME (default) ===================== */
+[data-theme="dark"], :root {
+  --bg:       #080B0F;
+  --surface:  #0E1218;
+  --border:   #1C2230;
+  --text:     #E2E8F0;
+  --dim:      #8892A4;
+  --muted:    #4A5568;
+  --accent:   #00E5FF;
+  --card-bg:  #0E1218;
+  --card-border: #1C2230;
+  --input-bg: #080B0F;
+  --section-label: #00E5FF;
+}
+
+/* ===================== LIGHT THEME ===================== */
+[data-theme="light"] {
+  --bg:       #F0F4F8;
+  --surface:  #FFFFFF;
+  --border:   #CBD5E1;
+  --text:     #0F172A;
+  --dim:      #334155;
+  --muted:    #64748B;
+  --accent:   #0891B2;
+  --card-bg:  #FFFFFF;
+  --card-border: #E2E8F0;
+  --input-bg: #F8FAFC;
+  --section-label: #0891B2;
+}
+
+[data-theme="light"] body { background: #F0F4F8; color: #0F172A; }
+[data-theme="light"] ::-webkit-scrollbar-track { background: #F0F4F8; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: #0891B2; }
+
+/* ===================== TYPOGRAPHY ===================== */
+.font-display { font-family: "Clash Display", sans-serif; }
+.font-mono    { font-family: "JetBrains Mono", monospace; }
+.font-body    { font-family: "Satoshi", sans-serif; }
+
+/* ===================== GRADIENT TEXT ===================== */
+.gradient-text {
+  background: linear-gradient(135deg, #00e5ff 0%, #7b61ff 50%, #ff3cac 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(135deg, #0891b2 0%, #6d28d9 50%, #db2777 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===================== GRID BG ===================== */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgba(8,145,178,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8,145,178,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===================== SECTION TITLE UNDERLINE ===================== */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, #00e5ff, transparent);
+  margin-top: 10px;
+  border-radius: 2px;
+}
+[data-theme="light"] .section-title::after {
+  background: linear-gradient(90deg, #0891b2, transparent);
+}
+
+/* ===================== CARD HOVER ===================== */
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+[data-theme="dark"] .card-hover:hover {
+  border-color: rgba(0,229,255,0.25) !important;
+  box-shadow: 0 12px 40px rgba(0,229,255,0.07), 0 4px 16px rgba(0,0,0,0.4);
+}
+[data-theme="light"] .card-hover:hover {
+  border-color: rgba(8,145,178,0.35) !important;
+  box-shadow: 0 12px 40px rgba(8,145,178,0.1), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ===================== TIMELINE ===================== */
+.timeline-line {
+  background: linear-gradient(180deg, #00e5ff, #7b61ff, #ff3cac);
+}
+[data-theme="light"] .timeline-line {
+  background: linear-gradient(180deg, #0891b2, #6d28d9, #db2777);
+}
+
+/* ===================== NOISE OVERLAY ===================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.3;
+}
+[data-theme="light"] body::before { opacity: 0.08; }
+
+/* ===================== GLOW UTILITIES ===================== */
+.text-glow-cyan { text-shadow: 0 0 30px rgba(0,229,255,0.4); }
+[data-theme="light"] .text-glow-cyan { text-shadow: 0 0 30px rgba(8,145,178,0.25); }
